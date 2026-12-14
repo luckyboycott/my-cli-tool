@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "my-cli-tool"
+version = "0.1.0"
+description = "A small command line tool written in Python"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+my-cli-tool = "my_cli_tool.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/my_cli_tool"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
